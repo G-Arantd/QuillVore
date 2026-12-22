@@ -1,0 +1,126 @@
+.root {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mantine-spacing-xs);
+	width: 100%;
+	user-select: none;
+}
+
+.header {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.monthTitle {
+	font-size: var(--mantine-font-size-sm);
+	font-weight: 600;
+	color: var(--mantine-color-text);
+	letter-spacing: 0.01em;
+}
+
+.stripContainer {
+	display: flex;
+	align-items: center;
+	gap: var(--mantine-spacing-xs);
+	width: 100%;
+}
+
+.navButton {
+	flex-shrink: 0;
+}
+
+.daysTrack {
+	display: flex;
+	flex: 1;
+	min-width: 0;
+	gap: var(--mantine-spacing-xs);
+	overflow-x: auto;
+	scroll-behavior: smooth;
+	scroll-snap-type: x proximity;
+	padding: 2px;
+	scrollbar-width: none;
+}
+
+.daysTrack::-webkit-scrollbar {
+	display: none;
+}
+
+.dayButton {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	flex: 1 0 56px;
+	min-width: 56px;
+	padding: var(--mantine-spacing-xs) 6px;
+	border-radius: var(--mantine-radius-md);
+	border: 1px solid var(--mantine-color-default-border);
+	background-color: var(--mantine-color-body);
+	color: var(--mantine-color-text);
+	cursor: pointer;
+	scroll-snap-align: center;
+	transition:
+		background-color 150ms ease,
+		border-color 150ms ease,
+		color 150ms ease,
+		transform 120ms ease;
+}
+
+.dayButton:hover:not(:disabled):not([data-selected="true"]) {
+	background-color: var(--mantine-color-default-hover);
+	border-color: var(--mantine-primary-color-light-color);
+}
+
+.dayButton:active:not(:disabled) {
+	transform: scale(0.97);
+}
+
+.dayButton:focus-visible {
+	outline: 2px solid var(--mantine-primary-color-filled);
+	outline-offset: 2px;
+}
+
+.dayButton[data-selected="true"] {
+	background-color: var(--mantine-primary-color-filled);
+	border-color: var(--mantine-primary-color-filled);
+	color: var(--mantine-color-white);
+}
+
+.dayButton[data-selected="true"]:hover:not(:disabled) {
+	background-color: var(--mantine-primary-color-filled-hover);
+	border-color: var(--mantine-primary-color-filled-hover);
+}
+
+.dayButton:disabled {
+	opacity: 0.42;
+	cursor: not-allowed;
+	background-color: var(--mantine-color-default);
+}
+
+.weekday {
+	font-size: var(--mantine-font-size-xs);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: 0.02em;
+	color: var(--mantine-color-text);
+}
+
+.dayNumber {
+	font-size: var(--mantine-font-size-md);
+	font-weight: 500;
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
+	color: var(--mantine-color-dimmed);
+}
+
+.dayButton[data-selected="true"] .weekday,
+.dayButton[data-selected="true"] .dayNumber {
+	color: var(--mantine-color-white);
+}
+
+.dayButton[data-selected="true"] .dayNumber {
+	font-weight: 700;
+}
